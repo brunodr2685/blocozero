@@ -11,6 +11,8 @@ h1,h2,h3{letter-spacing:-.02em;color:var(--text)}
 .btn,button{border-radius:12px}
 html.emb .top,html.emb .hero .eyebrow,html.emb .hero h1,html.emb footer{display:none}
 html.emb .hero{padding-top:20px}
+html.so-aula .hero{display:none}
+html.so-aula .aula{margin-top:0;padding-top:12px;border-top:0}
 html.emb body{background:transparent}
 </style>
 <title>Exercícios do Módulo 7</title>
@@ -399,6 +401,12 @@ MOD.aulas.forEach(a => {
   cont.append(sec);
   toc.append(el('a', {href: '#' + sec.id, 'data-ex': a.exercicios.map(e => e.id).join(',')}, `${a.n} ${a.curto || a.titulo}`));
 });
+const SO = new URLSearchParams(location.search).get('aula');
+if (SO) {
+  document.querySelectorAll('section.aula').forEach(s => { if (s.id !== 'aula-' + SO) s.style.display = 'none'; });
+  toc.style.display = 'none';
+  document.documentElement.classList.add('so-aula');
+}
 todos.forEach(id => { if (feitos.has(id)) marcar(id, true); });
 atualizar();
 </script>
