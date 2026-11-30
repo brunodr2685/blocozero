@@ -1,21 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bloco Zero</title>
 <meta name="description" content="Curso de cripto em português, do básico ao intermediário, com vídeos animados, simuladores no navegador e casos práticos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: uma página-livro-razão escura, coluna de 1120px; a corrente de blocos é o elemento-assinatura (no herói como hash ao vivo e na aula grátis como simulador). Tema único escuro, igual aos vídeos. */
+/* Layout: página de vendas no padrão visual da área do aluno (Inter, fundo #0B0D10, acento verde-água); antes: livro-razão escuro, coluna de 1120px; a corrente de blocos é o elemento-assinatura (no herói como hash ao vivo e na aula grátis como simulador). Tema único escuro, igual aos vídeos. */
 :root{
   color-scheme: dark;
-  --bg:#0B1020; --panel:#121A2F; --panel-2:#0F1628; --line:#26324F; --line-2:#33416A;
-  --text:#EEF2F8; --muted:#8C99B6; --amber:#FFB020; --amber-ink:#1A1300; --teal:#2DD4BF; --red:#F43F5E; --green:#22C55E;
-  --display:"Archivo","Arial Black",system-ui,sans-serif;
-  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --step--1:clamp(.82rem,.8rem + .1vw,.88rem); --step-0:clamp(1rem,.96rem + .2vw,1.08rem);
-  --step-1:clamp(1.2rem,1.1rem + .5vw,1.4rem); --step-2:clamp(1.5rem,1.3rem + 1vw,2rem);
-  --step-3:clamp(2.1rem,1.6rem + 2.6vw,3.6rem);
-  --radius:14px; --col:1120px;
+  --bg:#0B0D10; --panel:#141619; --panel-2:#0E1014; --line:rgba(255,255,255,.07); --line-2:rgba(255,255,255,.12);
+  --text:#FAFAFA; --muted:#A1A1AA; --amber:#2DD4BF; --amber-ink:#050505; --teal:#14B8A6; --red:#F43F5E; --green:#22C55E;
+  --accent:#14B8A6; --accent-dark:#0D9488; --accent-glow:#5EEAD4; --soft:#B1C0C3;
+  --display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --step--1:clamp(.82rem,.8rem + .1vw,.88rem); --step-0:clamp(1rem,.96rem + .2vw,1.06rem);
+  --step-1:clamp(1.15rem,1.08rem + .4vw,1.3rem); --step-2:clamp(1.5rem,1.3rem + 1vw,2rem);
+  --step-3:clamp(2.2rem,1.6rem + 2.6vw,3.5rem);
+  --radius:16px; --col:1120px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -24,7 +30,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:va
 .wrap{max-width:var(--col);margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}
 a{color:var(--amber)}
 :focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:6px}
-h1,h2,h3{font-family:var(--display);font-stretch:112%;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1,h2,h3{font-family:var(--display);font-stretch:normal;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
 h2{font-size:var(--step-2);font-weight:800}
 h3{font-size:var(--step-1);font-weight:750}
 p{margin:0}
@@ -37,7 +43,7 @@ section{padding-block:clamp(56px,8vw,96px);border-top:1px solid var(--line)}
 /* topo */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:20px;padding-block:12px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-family:var(--display);font-stretch:125%;font-weight:850;letter-spacing:.14em;font-size:.95rem;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-family:var(--display);font-stretch:normal;font-weight:850;letter-spacing:.14em;font-size:.95rem;white-space:nowrap}
 .brand svg{flex:none}
 .nav{display:flex;gap:18px;margin-left:auto;font-size:var(--step--1)}
 .nav a{color:var(--muted);text-decoration:none}
@@ -73,7 +79,7 @@ section{padding-block:clamp(56px,8vw,96px);border-top:1px solid var(--line)}
 .sha::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--amber),transparent)}
 .hashout{font-family:var(--mono);font-size:clamp(1.05rem,.95rem + .5vw,1.35rem);line-height:1.65;letter-spacing:.14em;color:var(--text);white-space:nowrap;overflow-x:auto}
 .hashout .chg{color:var(--amber);animation:flash 1.2s ease-out}
-@keyframes flash{from{background:rgba(255,176,32,.28)}to{background:transparent}}
+@keyframes flash{from{background:rgba(45,212,191,.28)}to{background:transparent}}
 .hashnote{font-size:var(--step--1);color:var(--muted)}
 .hashnote b{color:var(--text);font-weight:600}
 
@@ -95,7 +101,7 @@ section{padding-block:clamp(56px,8vw,96px);border-top:1px solid var(--line)}
 .blk.ok{border-color:rgba(34,197,94,.55)}
 .blk.bad{border-color:rgba(244,63,94,.75);background:linear-gradient(180deg,rgba(244,63,94,.07),transparent 60%),var(--panel)}
 .blk-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.blk-title{font-family:var(--display);font-stretch:118%;font-weight:850;letter-spacing:.12em;color:var(--amber);font-size:.95rem}
+.blk-title{font-family:var(--display);font-stretch:normal;font-weight:850;letter-spacing:.12em;color:var(--amber);font-size:.95rem}
 .pill{font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.08em;padding:3px 9px;border-radius:999px;text-transform:uppercase}
 .ok .pill{background:rgba(34,197,94,.14);color:var(--green)}
 .bad .pill{background:rgba(244,63,94,.16);color:var(--red)}
@@ -155,8 +161,8 @@ section{padding-block:clamp(56px,8vw,96px);border-top:1px solid var(--line)}
 .offer{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);align-items:start}
 @media (max-width:860px){.offer{grid-template-columns:1fr}}
 .price-card{background:var(--panel);border:1.5px solid var(--amber);border-radius:18px;padding:clamp(22px,3vw,32px);display:grid;gap:16px}
-.price{font-family:var(--display);font-stretch:118%;font-weight:900;font-size:clamp(2.4rem,2rem + 2vw,3.4rem);line-height:1;font-variant-numeric:tabular-nums}
-.price small{font-family:var(--body);font-size:1rem;font-weight:500;color:var(--muted);font-stretch:100%;margin-left:6px}
+.price{font-family:var(--display);font-stretch:normal;font-weight:900;font-size:clamp(2.4rem,2rem + 2vw,3.4rem);line-height:1;font-variant-numeric:tabular-nums}
+.price small{font-family:var(--body);font-size:1rem;font-weight:500;color:var(--muted);font-stretch:normal;margin-left:6px}
 .incl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .incl li{display:flex;gap:10px}
 .incl li::before{content:"✓";color:var(--green);font-family:var(--mono)}
@@ -183,12 +189,39 @@ footer{border-top:1px solid var(--line);padding-block:40px 56px}
 footer .wrap{display:grid;gap:14px}
 .risk{max-width:80ch;font-size:var(--step--1);color:var(--muted)}
 .fine{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+
+/* ===== padrão visual Asimov ===== */
+body{color:var(--soft)}
+h1,h2,h3{letter-spacing:-.02em;color:var(--text)}
+h2{font-weight:700}h3{font-weight:600}
+.hero h1{font-weight:800;letter-spacing:-.03em}
+.hero .lead{color:var(--soft)}
+.eyebrow{font-family:var(--body);font-size:.8rem;font-weight:600;letter-spacing:.06em;color:var(--amber)}
+.brand{font-family:var(--body);font-weight:700;letter-spacing:-.01em;font-size:1.05rem;text-transform:none}
+.btn{border-radius:12px;font-size:.92rem;letter-spacing:-.01em;min-height:44px}
+.btn-primary{background:linear-gradient(135deg,var(--accent-dark),var(--accent));color:#fff;box-shadow:0 0 18px color-mix(in srgb,var(--accent) 28%,transparent);transition:box-shadow .15s,transform .15s}
+.btn-primary:hover{filter:none;box-shadow:0 0 30px color-mix(in srgb,var(--accent) 42%,transparent);transform:translateY(-1px)}
+.btn-ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
+.btn-ghost:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.1)}
+.facts{font-family:var(--body)}
+.hashbox,.blk,.mod,.faq details,.fit > div,.price-card{background:rgba(255,255,255,.04);border-color:var(--line-2)}
+.hashbox input,.blk textarea,.blk input{background:rgba(255,255,255,.04);border-color:var(--line-2);border-radius:12px}
+.hashbox label,.level-name,.fld > span,.pill,.tag,.step .k,.schedule .when{font-family:var(--body);letter-spacing:.04em}
+.price-card{border:1px solid rgba(20,184,166,.4);box-shadow:0 15px 35px -10px rgba(20,184,166,.22)}
+.price{font-weight:800;letter-spacing:-.03em;color:var(--text)}
+.step{background:var(--bg)}
+.video-frame{border-color:var(--line-2);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.mod .n{font-family:var(--body);font-weight:700}
+.blk-title{font-family:var(--body);letter-spacing:.04em;font-weight:700}
+.top{background:rgba(14,16,20,.78);backdrop-filter:blur(14px)}
 </style>
+</head>
+<body>
 
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#inicio" aria-label="Bloco Zero, início">
-      <svg width="30" height="30" viewBox="0 0 150 150" aria-hidden="true"><g fill="none" stroke-linejoin="round" stroke-width="8"><path d="M75 12 L132 44 L75 76 L18 44 Z" stroke="#FFB020" fill="rgba(255,176,32,0.10)"/><path d="M18 44 L18 108 L75 140 L75 76 Z" stroke="#FFB020" fill="rgba(255,176,32,0.05)"/><path d="M132 44 L132 108 L75 140 L75 76 Z" stroke="#FFB020" fill="rgba(255,176,32,0.18)"/></g><ellipse cx="103.5" cy="92" rx="11" ry="17" transform="rotate(-30 103.5 92)" fill="none" stroke="#FFB020" stroke-width="8"/></svg>
+      <svg width="30" height="30" viewBox="0 0 150 150" aria-hidden="true"><g fill="none" stroke-linejoin="round" stroke-width="8"><path d="M75 12 L132 44 L75 76 L18 44 Z" stroke="#2DD4BF" fill="rgba(45,212,191,0.10)"/><path d="M18 44 L18 108 L75 140 L75 76 Z" stroke="#2DD4BF" fill="rgba(45,212,191,0.05)"/><path d="M132 44 L132 108 L75 140 L75 76 Z" stroke="#2DD4BF" fill="rgba(45,212,191,0.18)"/></g><ellipse cx="103.5" cy="92" rx="11" ry="17" transform="rotate(-30 103.5 92)" fill="none" stroke="#2DD4BF" stroke-width="8"/></svg>
       BLOCO ZERO
     </a>
     <nav class="nav" aria-label="Seções">
@@ -378,7 +411,7 @@ footer .wrap{display:grid;gap:14px}
 <footer>
   <div class="wrap">
     <a class="brand" href="#inicio" aria-label="Bloco Zero, voltar ao início">
-      <svg width="26" height="26" viewBox="0 0 150 150" aria-hidden="true"><g fill="none" stroke-linejoin="round" stroke-width="8"><path d="M75 12 L132 44 L75 76 L18 44 Z" stroke="#FFB020" fill="rgba(255,176,32,0.10)"/><path d="M18 44 L18 108 L75 140 L75 76 Z" stroke="#FFB020" fill="rgba(255,176,32,0.05)"/><path d="M132 44 L132 108 L75 140 L75 76 Z" stroke="#FFB020" fill="rgba(255,176,32,0.18)"/></g><ellipse cx="103.5" cy="92" rx="11" ry="17" transform="rotate(-30 103.5 92)" fill="none" stroke="#FFB020" stroke-width="8"/></svg>
+      <svg width="26" height="26" viewBox="0 0 150 150" aria-hidden="true"><g fill="none" stroke-linejoin="round" stroke-width="8"><path d="M75 12 L132 44 L75 76 L18 44 Z" stroke="#2DD4BF" fill="rgba(45,212,191,0.10)"/><path d="M18 44 L18 108 L75 140 L75 76 Z" stroke="#2DD4BF" fill="rgba(45,212,191,0.05)"/><path d="M132 44 L132 108 L75 140 L75 76 Z" stroke="#2DD4BF" fill="rgba(45,212,191,0.18)"/></g><ellipse cx="103.5" cy="92" rx="11" ry="17" transform="rotate(-30 103.5 92)" fill="none" stroke="#2DD4BF" stroke-width="8"/></svg>
       BLOCO ZERO
     </a>
     <p class="risk">Conteúdo educacional. Nada aqui é recomendação de investimento. Criptoativos oscilam muito, e você pode perder dinheiro.</p>
@@ -564,3 +597,6 @@ document.getElementById("levels").innerHTML = MODULOS.map(([nivel, mods]) => `
       </details>`).join("")}
   </div>`).join("");
 </script>
+
+</body>
+</html>
