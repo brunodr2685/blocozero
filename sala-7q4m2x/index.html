@@ -448,7 +448,7 @@ function vHome(){
 /* ===== aula ===== */
 function vAula(s){
   const a = s.a, bun = CFG.bunny[a.n], loc = CFG.local[a.n];
-  const player = bun ? `<iframe src="https://iframe.mediadelivery.net/embed/${CFG.bunnyLib}/${bun}?autoplay=false&preload=true&responsive=true" loading="lazy" allow="accelerometer;gyroscope;encrypted-media;picture-in-picture;fullscreen" allowfullscreen title="${a.titulo}"></iframe>`
+  const player = bun ? `<iframe id="bzp" src="https://iframe.mediadelivery.net/embed/${CFG.bunnyLib}/${bun}?autoplay=false&preload=true&responsive=true" loading="lazy" allow="accelerometer;gyroscope;encrypted-media;picture-in-picture;fullscreen" allowfullscreen title="${a.titulo}"></iframe>`
     : loc ? `<video id="vid" controls playsinline preload="metadata" src="${loc}" ${CFG.poster[a.n]?`poster="${CFG.poster[a.n]}"`:''}></video>`
     : `<div class="soon"><div><b>${AN(a)}</b><span>Vídeo desta aula entra aqui depois do upload</span></div></div>`;
   const exItem = BY['ex-'+s.m.n], leItem = BY['le-'+s.m.n];
@@ -477,6 +477,27 @@ function bind(s){
   if(mk) mk.onclick = () => { setDone(s.id, !isDone(s.id)); render(); };
   const ask = document.getElementById('ask'); if(ask) ask.onclick = () => openAsk(s);
   const w = document.getElementById('wide'); if(w) w.onclick = () => { document.body.classList.toggle('theater'); render(); };
+  const fr = document.getElementById('bzp');
+  if(fr){
+    const send = (m,v) => { try { fr.contentWindow.postMessage(JSON.stringify({context:'player.js',version:'0.0.11',method:m,value:v,listener:'bz'}), '*'); } catch(e){} };
+    const listen = () => { send('addEventListener','ended'); send('addEventListener','timeupdate'); };
+    const concluir = () => {
+      if(isDone(s.id)) return;
+      setDone(s.id); toast('Aula concluída');
+      const mk2 = document.getElementById('mark'); if(mk2){ mk2.className = 'btn ok'; mk2.innerHTML = IC.check + ' Concluída'; }
+    };
+    const onMsg = e => {
+      if(e.source !== fr.contentWindow) return;
+      let d = e.data; try { if(typeof d === 'string') d = JSON.parse(d); } catch(x){ return; }
+      if(!d || d.context !== 'player.js') return;
+      if(d.event === 'ready') listen();
+      if(d.event === 'ended') concluir();
+      if(d.event === 'timeupdate' && d.value && d.value.duration && d.value.seconds / d.value.duration > 0.97) concluir();
+    };
+    if(window.__bzMsg) window.removeEventListener('message', window.__bzMsg);
+    window.__bzMsg = onMsg; window.addEventListener('message', onMsg);
+    fr.addEventListener('load', () => setTimeout(listen, 800));
+  }
   const v = document.getElementById('vid');
   if(v){
     v.addEventListener('ended', () => { if(!isDone(s.id)){ setDone(s.id); render(); toast('Aula concluída'); } });
