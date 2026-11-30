@@ -328,8 +328,10 @@ const MN = m => m.plus ? 'Extra' : String(m.n);
 const AN = a => a.n.startsWith('13.') ? 'Extra.' + a.n.split('.')[1] : a.n;
 const SEQ = [];
 E.modulos.forEach(m => {
-  m.aulas.forEach((a,i) => SEQ.push({id:'a-'+a.n.replace('.','-'), tipo:'aula', m, a, i, titulo:a.titulo, d:a.dur}));
-  if(!m.plus) SEQ.push({id:'ex-'+m.n, tipo:'ex', m, titulo:'Exercícios do módulo', d:m.aulas.length+' ex.'});
+  m.aulas.forEach((a,i) => {
+    SEQ.push({id:'a-'+a.n.replace('.','-'), tipo:'aula', m, a, i, titulo:a.titulo, d:a.dur});
+    if(!m.plus) SEQ.push({id:'ex-'+a.n.replace('.','-'), tipo:'ex', m, a, i, titulo:(a.ex && a.ex[0]) || 'Exercício da aula', d:''});
+  });
   SEQ.push({id:'le-'+m.n, tipo:'le', m, titulo:'Leitura complementar', d:'~6 min'});
   if(!m.plus) SEQ.push({id:'qz-'+m.n, tipo:'qz', m, titulo:'Quiz do módulo', d:'10 perg.'});
 });
@@ -403,8 +405,8 @@ function cover(m, tag, extra=''){
   return `<div class="cover"><span class="tag">${tag}</span><span class="num">${m.plus?'+':String(m.n).padStart(2,'0')}</span>${extra}</div>`;
 }
 function head(s){
-  const where = s.tipo==='aula' ? `<span>Aula ${s.i+1} de ${s.m.aulas.length}</span>` : `<span>${{ex:'Exercícios',le:'Leitura',qz:'Quiz'}[s.tipo]}</span>`;
-  const t = s.tipo==='aula' ? s.titulo : s.tipo==='ex' ? `Exercícios do módulo ${MN(s.m)}` : s.tipo==='le' ? (D && D.leituras[s.m.n] ? D.leituras[s.m.n].titulo : 'Leitura complementar') : `Quiz do módulo ${MN(s.m)}`;
+  const where = s.tipo==='aula' ? `<span>Aula ${s.i+1} de ${s.m.aulas.length}</span>` : (s.tipo==='ex' ? `<span>Exercício da aula ${AN(s.a)}</span>` : `<span>${{le:'Leitura',qz:'Quiz'}[s.tipo]}</span>`);
+  const t = s.tipo==='aula' ? s.titulo : s.tipo==='ex' ? s.titulo : s.tipo==='le' ? (D && D.leituras[s.m.n] ? D.leituras[s.m.n].titulo : 'Leitura complementar') : `Quiz do módulo ${MN(s.m)}`;
   return `<div class="eyebrow"><b>Módulo ${MN(s.m)}</b><span>${s.m.titulo}</span><span>·</span>${where}</div><h1 class="ttl">${t}</h1>`;
 }
 function navBtns(s){
@@ -451,7 +453,7 @@ function vAula(s){
   const player = bun ? `<iframe id="bzp" src="https://iframe.mediadelivery.net/embed/${CFG.bunnyLib}/${bun}?autoplay=false&preload=true&responsive=true" loading="lazy" allow="accelerometer;gyroscope;encrypted-media;picture-in-picture;fullscreen" allowfullscreen title="${a.titulo}"></iframe>`
     : loc ? `<video id="vid" controls playsinline preload="metadata" src="${loc}" ${CFG.poster[a.n]?`poster="${CFG.poster[a.n]}"`:''}></video>`
     : `<div class="soon"><div><b>${AN(a)}</b><span>Vídeo desta aula entra aqui depois do upload</span></div></div>`;
-  const exItem = BY['ex-'+s.m.n], leItem = BY['le-'+s.m.n];
+  const exItem = BY['ex-'+a.n.replace('.','-')], leItem = BY['le-'+s.m.n];
   return `<div class="player">${player}</div>
   <div class="lhead"><div>${head(s)}<div class="meta"><span>Duração ${a.dur}</span><span>Legendas no vídeo</span></div></div>
     <div class="tools">${markBtn(s,'Marcar como concluída')}<button class="btn" id="ask">${IC.ask} Tirar dúvida</button><button class="btn theater-btn" id="wide">${IC.wide} ${document.body.classList.contains('theater')?'Sair do modo teatro':'Modo teatro'}</button></div></div>
@@ -462,9 +464,9 @@ function vAula(s){
   ${navBtns(s)}`;
 }
 function vEx(s){
-  return `${head(s)}<div class="meta"><span>${s.m.aulas.length} exercícios, um por aula</span><span>Correção na hora</span></div>
-  <div class="exwrap"><iframe id="exf" title="Exercícios do módulo ${s.m.n}" src="../apoio/exercicios/modulo-${s.m.n}.html"></iframe></div>
-  <div class="tools" style="margin-top:18px">${markBtn(s,'Marcar exercícios como feitos')}<button class="btn" id="ask">${IC.ask} Tirar dúvida</button></div>${navBtns(s)}`;
+  return `${head(s)}<div class="meta"><span>Prática da aula ${AN(s.a)} · ${s.a.titulo}</span><span>Correção na hora</span></div>
+  <div class="exwrap"><iframe id="exf" title="Exercício da aula ${s.a.n}" src="../apoio/exercicios/modulo-${s.m.n}.html?aula=${s.a.n.replace('.','-')}"></iframe></div>
+  <div class="tools" style="margin-top:18px">${markBtn(s,'Marcar exercício como feito')}<button class="btn" id="ask">${IC.ask} Tirar dúvida</button></div>${navBtns(s)}`;
 }
 function vLe(s){
   return `${head(s)}<article class="read" id="read" style="margin-top:18px">${D.leituras[s.m.n].html}</article>
