@@ -3,24 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}
+/* ===== padrão visual Asimov ===== */
+body{color:var(--soft)}
+h1,h2,h3{letter-spacing:-.02em;color:var(--text)}
+.eyebrow{font-family:var(--body)!important;letter-spacing:.06em;font-weight:600}
+.btn,button{border-radius:12px}
+html.emb .top,html.emb .hero .eyebrow,html.emb .hero h1,html.emb footer{display:none}
+html.emb .hero{padding-top:20px}
+html.emb body{background:transparent}
+</style>
 <title>Exercícios do Módulo 8</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: caderno de exercícios escuro, igual aos vídeos do curso; uma coluna de 860px, cada aula é uma seção com o exercício como bancada. Tema único escuro, por escolha. */
 :root{
   color-scheme: dark;
-  --bg:#0B1020; --panel:#121A2F; --panel-2:#0F1628; --line:#26324F; --line-2:#33416A;
-  --text:#EEF2F8; --soft:#C9D2E6; --muted:#8C99B6; --amber:#FFB020; --amber-ink:#1A1300; --teal:#2DD4BF; --red:#F43F5E; --green:#22C55E;
-  --display:"Archivo","Arial Black",system-ui,sans-serif;
-  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --bg:#0B0D10; --panel:#141619; --panel-2:#0E1014; --line:rgba(255,255,255,.07); --line-2:rgba(255,255,255,.12);
+  --text:#FAFAFA; --soft:#B1C0C3; --muted:#A1A1AA; --amber:#2DD4BF; --amber-ink:#050505; --teal:#14B8A6; --red:#F43F5E; --green:#22C55E;
+  --display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --s-1:clamp(.82rem,.8rem + .1vw,.88rem); --s0:clamp(1rem,.96rem + .2vw,1.06rem);
   --s1:clamp(1.15rem,1.08rem + .4vw,1.32rem); --s2:clamp(1.45rem,1.25rem + 1vw,1.9rem); --s3:clamp(1.9rem,1.5rem + 2vw,2.8rem);
-  --r:14px; --col:880px;
+  --r:16px; --col:880px;
 }
 *{box-sizing:border-box}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
@@ -29,7 +38,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .wrap{max-width:var(--col);margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 a{color:var(--amber)}
 :focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:6px}
-h1,h2,h3{font-family:var(--display);font-stretch:112%;line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1,h2,h3{font-family:var(--display);font-stretch:normal;line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.01em}
 h1{font-size:var(--s3);font-weight:850}
 h2{font-size:var(--s2);font-weight:800}
 h3{font-size:var(--s1);font-weight:750}
@@ -41,7 +50,7 @@ p{margin:0}
 
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:16px;padding-block:12px}
-.brand{display:flex;align-items:center;gap:10px;color:var(--text);font-family:var(--display);font-stretch:125%;font-weight:850;letter-spacing:.14em;font-size:.9rem;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);font-family:var(--display);font-stretch:normal;font-weight:850;letter-spacing:.14em;font-size:.9rem;white-space:nowrap}
 .prog{margin-left:auto;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:var(--s-1);color:var(--muted);white-space:nowrap}
 .bar{width:clamp(70px,18vw,160px);height:6px;border-radius:99px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--green);transition:width .4s}
@@ -123,7 +132,7 @@ textarea{width:100%;font-family:var(--body);resize:vertical}
 @media (max-width:640px){.grid2,.grid3{grid-template-columns:1fr}}
 .kpi{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:2px;min-width:0}
 .kpi span{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.kpi b{font-family:var(--display);font-stretch:110%;font-size:var(--s1);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kpi b{font-family:var(--display);font-stretch:normal;font-size:var(--s1);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .kpi.am b{color:var(--amber)} .kpi.tl b{color:var(--teal)} .kpi.rd b{color:var(--red)} .kpi.gr b{color:var(--green)}
 .ctl{display:grid;gap:6px}
 .ctl label{display:flex;justify-content:space-between;gap:10px;font-size:var(--s-1);color:var(--soft)}
@@ -143,10 +152,11 @@ footer{border-top:1px solid var(--line);padding-block:28px 40px;color:var(--mute
 </style>
 </head>
 <body>
+<script>try{if(window.top!==window.self)document.documentElement.classList.add("emb")}catch(e){document.documentElement.classList.add("emb")}</script>
 
 
 <div class="top"><div class="wrap">
-  <span class="brand"><svg width="22" height="22" viewBox="0 0 64 64" fill="none" stroke="#FFB020" stroke-width="5" stroke-linejoin="round" aria-hidden="true"><path d="M32 6 56 19v26L32 58 8 45V19Z"/><path d="M8 19l24 13 24-13M32 32v26"/></svg>BLOCO ZERO</span>
+  <span class="brand"><svg width="22" height="22" viewBox="0 0 64 64" fill="none" stroke="#2DD4BF" stroke-width="5" stroke-linejoin="round" aria-hidden="true"><path d="M32 6 56 19v26L32 58 8 45V19Z"/><path d="M8 19l24 13 24-13M32 32v26"/></svg>BLOCO ZERO</span>
   <div class="prog" aria-live="polite"><span id="progTxt">0 de 0</span><span class="bar"><i id="progBar"></i></span></div>
 </div></div>
 
