@@ -296,12 +296,10 @@ h1.ttl{font:600 24px/32px var(--f);letter-spacing:-.015em;margin:4px 0 0;text-wr
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="mbox">
     <h2 id="mTitle">Tirar dúvida</h2>
-    <p id="mSub">Escreva a sua pergunta. Copie o texto e mande pelo canal abaixo: a aula já vai junto.</p>
+    <p id="mSub">Escreva a sua pergunta. A resposta chega no seu e-mail.</p>
     <label for="mTxt">Sua dúvida</label>
     <textarea id="mTxt" placeholder="Ex.: não entendi por que o hash muda inteiro quando troco uma letra."></textarea>
-    <label>Enviar para</label>
-    <div class="contact" id="mContact"></div>
-    <div class="mrow"><button class="btn" id="mClose">Fechar</button><button class="btn pri" id="mCopy">Copiar mensagem</button></div>
+    <div class="mrow"><button class="btn" id="mClose">Fechar</button><button class="btn pri" id="mSend">Enviar dúvida</button></div>
   </div>
 </div>
 <div class="gate" id="gate" hidden>
@@ -580,20 +578,27 @@ const modal = document.getElementById('modal');
 let askCtx = '';
 function openAsk(s){
   askCtx = s.tipo === 'aula' ? `Aula ${AN(s.a)} · ${s.titulo}` : `Módulo ${MN(s.m)} · ${s.titulo}`;
-  document.getElementById('mSub').textContent = `Sobre: ${askCtx}. Escreva a pergunta, copie e mande pelo canal abaixo.`;
-  document.getElementById('mContact').textContent = CFG.suporte;
+  document.getElementById('mSub').textContent = `Sobre: ${askCtx}. A resposta chega no seu e-mail.`;
   modal.hidden = false; document.getElementById('mTxt').focus();
 }
 document.getElementById('mClose').onclick = () => { modal.hidden = true; };
 modal.addEventListener('click', e => { if(e.target === modal) modal.hidden = true; });
 document.addEventListener('keydown', e => { if(e.key === 'Escape') modal.hidden = true; });
-document.getElementById('mCopy').onclick = () => {
-  const txt = `[Bloco Zero] ${askCtx}\n\n${document.getElementById('mTxt').value.trim()}`;
-  const done = () => toast('Mensagem copiada');
-  try { navigator.clipboard.writeText(txt).then(done, () => { document.getElementById('mTxt').select(); }); } catch(e){ document.getElementById('mTxt').select(); }
+document.getElementById('mSend').onclick = async () => {
+  const ta = document.getElementById('mTxt'), btn = document.getElementById('mSend'), texto = ta.value.trim();
+  if(texto.length < 3){ ta.focus(); toast('Escreva a sua dúvida'); return; }
+  btn.disabled = true; btn.textContent = 'Enviando...';
+  try {
+    const d = await api('/duvida', { sessao: SESS, texto, contexto: askCtx });
+    if(d.ok){ ta.value = ''; modal.hidden = true; toast('Dúvida enviada! A resposta chega no seu e-mail'); }
+    else if(d.status === 401) { modal.hidden = true; sair(); }
+    else if(d.status === 429) toast('Muitas mensagens seguidas. Tente em 15 minutos');
+    else toast('Não consegui enviar. Escreva para ' + CFG.suporte);
+  } catch(e){ toast('Sem conexão. Escreva para ' + CFG.suporte); }
+  btn.disabled = false; btn.textContent = 'Enviar dúvida';
 };
 let tt;
-function toast(m){ const t = document.getElementById('toast'); t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 1800); }
+function toast(m){ const t = document.getElementById('toast'); t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 3200); }
 
 /* ===== início ===== */
 /* ===== acesso (login com o e-mail da compra) ===== */
